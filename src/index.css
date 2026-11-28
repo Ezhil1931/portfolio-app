@@ -1,11 +1,40 @@
+:root {
+    /* Existing palette — unchanged, just named */
+    --cyan: #1ecbe1;
+    --navy: #00224D;
+    --navy-2: #0a2f5e;
+    --orange: #FF7E00;
+    --orange-dark: #e06a00;
+    --yellow: #edf112;
+    --purple: rgb(142, 10, 230);
+    --red: #FE0211;
+
+    --font: 'Poppins', system-ui, sans-serif;
+    --container: 1100px;
+    --nav-h: 64px;
+    --shadow: 6px 6px 0 #000;
+
+    /* Brutalist tokens */
+    --bw: 3px;
+    --hard: 6px 6px 0 #000;
+    --hard-lg: 9px 9px 0 #000;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 #root {
     overflow-x: hidden;
 }
 
 body {
-    background-color: #1ecbe1;
+    background-color: var(--cyan);
+    color: var(--navy);
+    font-family: var(--font);
     cursor: default;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
 body::-webkit-scrollbar {
@@ -17,7 +46,7 @@ body::-webkit-scrollbar-track {
 }
 
 body::-webkit-scrollbar-thumb {
-    background-color: #FF7E00;
+    background-color: var(--orange);
     border-radius: 10px;
 }
 
@@ -29,7 +58,20 @@ body.modal-open .App {
     transition: filter 0.2s;
 }
 
-/* Prevent layout shift on mobile */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 @media screen and (max-width: 480px) {
     body::-webkit-scrollbar {
         width: 0;

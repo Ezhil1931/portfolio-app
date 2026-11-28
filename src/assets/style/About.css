@@ -1,180 +1,144 @@
-.about {
+.abt-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+    gap: 56px;
+}
+
+/* ── Photo with name tag ── */
+.abt-photo {
+    margin: 0;
+    border: var(--bw) solid #000;
+    box-shadow: var(--hard-lg);
+    background-color: #000;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.abt-photo:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 13px 13px 0 #000;
+}
+
+.abt-photo img {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 70px 0 60px;
-    box-sizing: border-box;
-}
-
-.abt-title {
-    width: 90%;
-    max-width: 1000px;
-    margin-bottom: 28px;
-}
-
-.abt-title h2 {
-    padding: 8px 20px;
-    width: fit-content;
-    font-size: 1.1rem;
-    background-color: #FF7E00;
-    color: black;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    border-radius: 4px;
-    letter-spacing: 0.5px;
-}
-
-/* ── Main card ───────────────────────────────── */
-.abt-content {
-    width: 90%;
-    max-width: 1000px;
-    display: flex;
-    gap: 0;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    box-sizing: border-box;
-    min-height: 320px;
-}
-
-/* ── Left image panel ───────────────────────── */
-.abt-img {
-    flex: 0 0 240px;
-    position: relative;
-    background-color: #00224D;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    overflow: hidden;
-}
-
-.abt-img img {
-    width: 100%;
-    height: 100%;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: top center;
     display: block;
+    background-color: var(--orange);
+    /* transparent PNG, so the background colour shows through (same as hero) */
+    animation: colorChange 6s linear infinite;
 }
 
-/* orange accent strip on left edge */
-.abt-img::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 5px;
-    height: 100%;
-    background-color: #FF7E00;
-    z-index: 1;
-}
-
-/* ── Right text panel ───────────────────────── */
-.abt-para {
-    flex: 1;
-    background-color: #00224D;
+.abt-photo figcaption {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 36px 36px;
-    position: relative;
-    border-left: 3px solid #FF7E00;
+    gap: 2px;
+    padding: 12px 16px;
+    background-color: #000;
+    border-top: var(--bw) solid #000;
 }
 
-.abt-para-heading {
-    font-size: 1.05rem;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 700;
-    color: #edf112;
-    margin: 0 0 14px;
-    letter-spacing: 0.3px;
+.abt-photo figcaption strong {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--yellow);
+    letter-spacing: 0.5px;
 }
 
-.abt-para #para {
-    font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.88);
-    font-family: 'Poppins', sans-serif;
-    font-weight: 400;
-    line-height: 1.85;
-    text-align: left;
-    margin: 0;
+.abt-photo figcaption span {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #fff;
 }
 
-/* ── Highlights row ─────────────────────────── */
-.abt-highlights {
+/* ── Text ── */
+.abt-text {
     display: flex;
+    flex-direction: column;
     gap: 16px;
-    margin-top: 22px;
-    flex-wrap: wrap;
 }
 
-.abt-tag {
-    background-color: rgba(255, 126, 0, 0.15);
-    border: 1px solid #FF7E00;
-    color: #FF7E00;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 4px 12px;
-    border-radius: 20px;
-    letter-spacing: 0.4px;
+.abt-text p {
+    font-size: 0.98rem;
+    line-height: 1.8;
+    color: #000;
 }
 
-/* ── Tablet ───────────────────────────────────── */
-@media screen and (max-width: 860px) {
-    .abt-content {
-        flex-direction: column;
-        border-radius: 18px;
+.abt-text .abt-lead {
+    font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.5;
+    padding-left: 16px;
+    border-left: 6px solid #000;
+}
+
+/* ── Quick facts ── */
+.abt-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.abt-fact {
+    padding: 12px 14px;
+    background-color: var(--yellow);
+    border: var(--bw) solid #000;
+    box-shadow: 4px 4px 0 #000;
+}
+
+.abt-fact dt {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #000;
+    opacity: 0.7;
+}
+
+.abt-fact dd {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #000;
+}
+
+/* ── Tablet ── */
+@media screen and (max-width: 900px) {
+    .abt-grid {
+        grid-template-columns: 240px 1fr;
+        gap: 36px;
     }
 
-    .abt-img {
-        flex: 0 0 320px;
-        width: 100%;
-    }
-
-    .abt-img::before {
-        width: 100%;
-        height: 5px;
-        top: auto;
-        bottom: 0;
-        left: 0;
-    }
-
-    .abt-para {
-        border-left: none;
-        border-top: 3px solid #FF7E00;
-        padding: 28px 24px;
+    .abt-facts {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* ── Mobile ───────────────────────────────────── */
-@media screen and (max-width: 480px) {
-    .about {
-        padding: 60px 0 40px;
+/* ── Mobile ── */
+@media screen and (max-width: 640px) {
+    .abt-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
     }
 
-    .abt-content {
-        width: 95%;
+    .abt-photo {
+        width: min(260px, 80%);
+        justify-self: center;
+        box-shadow: var(--hard);
     }
 
-    .abt-img {
-        flex: 0 0 280px;
+    .abt-text p {
+        font-size: 0.92rem;
+        line-height: 1.75;
     }
 
-    .abt-img img {
-        object-position: top center;
+    .abt-text .abt-lead {
+        font-size: 1.08rem;
     }
 
-    .abt-para {
-        padding: 22px 18px;
-    }
-
-    .abt-para #para {
-        font-size: 0.88rem;
-    }
-
-    .abt-highlights {
-        gap: 10px;
+    .abt-facts {
+        gap: 12px;
     }
 }

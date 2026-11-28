@@ -1,22 +1,56 @@
-:root {
-    --fs-name: clamp(2.8rem, 6vw, 5rem);
+.header {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--nav-h) + 40px) 0 0;
+    background-color: var(--cyan);
+    scroll-margin-top: var(--nav-h);
 }
 
-/* ── Name animation (untouched) ─────────────────────────────── */
-h1 {
-    transform: skew(-12deg) rotate(-12deg);
-    grid-area: text;
-    font-size: var(--fs-name);
+.hd-inner {
+    flex: 1;
+    width: 90%;
+    max-width: var(--container);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding-bottom: 48px;
+}
+
+.hd-name {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.hd-greeting {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #000;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ── Name ── */
+/* Original look (font, tilt, shadow) and original shadow-swap animation */
+.hd-name h1 {
+    font-size: clamp(2.4rem, 5.2vw, 4.3rem);
+    font-family: 'Archivo Black', 'Poppins', sans-serif;
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: 1px;
     margin: 0;
-    padding: 16px 24px;
-    color: #edf112;
+    padding: 4px 0;
+    color: var(--yellow);
     text-shadow: 1vmin 1vmin 0 rgb(142, 10, 230), -1vmin -1vmin 0 #FE0211;
-    text-align: center;
+    text-align: inherit;
     animation: name linear 5s infinite;
-    transition: 0.2s;
-    font-family: 'Times New Roman', Times, serif;
-    word-break: break-word;
-    line-height: 1.1;
 }
 
 @keyframes name {
@@ -24,117 +58,46 @@ h1 {
     50%  { text-shadow: 1vmin -1vmin 0 rgb(142, 10, 230), -1vmin 1vmin 0 #FE0211; }
     100% { text-shadow: 1vmin 1vmin 0 rgb(142, 10, 230), -1vmin -1vmin 0 #FE0211; }
 }
-/* ─────────────────────────────────────────────────────────────── */
-
-.header {
-    width: 100vw;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    position: relative;
-    background-color: #1ecbe1;
-    padding: 64px 0 40px;
-    box-sizing: border-box;
-}
-
-.hd-title {
-    flex: 1;
-    z-index: 99;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.hd-name {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 12px;
-    padding: 20px 40px;
-    max-width: 520px;
-}
-
-.hd-greeting {
-    font-size: 1rem;
-    color: #00224D;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
 
 .hd-role {
-    font-size: clamp(1rem, 2vw, 1.3rem);
-    color: #00224D;
-    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.1rem, 2vw, 1.45rem);
     font-weight: 600;
+    color: #000;
 }
 
 .hd-tagline {
-    font-size: clamp(0.8rem, 1.2vw, 0.95rem);
-    color: #1a3a5c;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 400;
-    max-width: 380px;
-    line-height: 1.6;
+    max-width: 440px;
+    font-size: clamp(0.9rem, 1.2vw, 1rem);
+    line-height: 1.7;
+    color: #000;
 }
 
-.hd-name h3 {
+.hd-actions {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 4px;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
 }
 
-.hd-name h3 a {
-    text-decoration: none;
-    background-color: white;
-    color: black;
-    padding: 9px 22px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    border-radius: 6px;
-    border: 2px solid black;
-    transition: 0.25s;
-    letter-spacing: 0.5px;
-}
-
-.hd-name h3 a:hover {
-    background-color: #f0f0f0;
-    border-color: #333;
-}
-
-#hand {
-    animation: hand 1s linear infinite;
-    font-size: 1rem;
-    color: black;
-}
-
-@keyframes hand {
-    0%   { transform: translateX(0px); }
-    50%  { transform: translateX(8px); }
-    100% { transform: translateX(0px); }
-}
-
+/* ── Photo ── */
 .hd-img {
-    flex: 1;
     display: flex;
     justify-content: center;
-    align-items: center;
-    z-index: 99;
 }
 
 .hd-img img {
-    width: clamp(180px, 30vw, 340px);
-    box-shadow: 5px 5px 10px black;
-    animation: colorChange linear 6s infinite;
-    border-radius: 20px;
+    width: clamp(220px, 30vw, 340px);
     display: block;
-    transition: 0.1s;
+    border: var(--bw) solid #000;
+    box-shadow: var(--hard-lg);
+    background-color: var(--orange);
+    animation: colorChange 6s linear infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hd-img img:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 13px 13px 0 #000;
 }
 
 @keyframes colorChange {
@@ -144,71 +107,115 @@ h1 {
     100% { background-color: #FE0211; }
 }
 
-.move-icon {
-    position: absolute;
-    top: 0;
-    left: 0;
+/* ── Tech strip (replaces <marquee>) ── */
+.tech-strip {
     width: 100%;
-    background-color: #FF7E00;
-    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
-    padding: 7px 16px;
-    box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.4);
-    z-index: 100;
+    overflow: hidden;
+    background-color: var(--orange);
+    border-top: var(--bw) solid #000;
+    border-bottom: var(--bw) solid #000;
+    padding: 12px 0;
 }
 
-#icon {
+.tech-track {
     display: flex;
-    gap: 20px;
-    align-items: center;
+    width: max-content;
+    animation: scroll 28s linear infinite;
 }
 
-/* ── Tablet / Mobile ────────────────────────────────────── */
-@media screen and (max-width: 850px) {
+.tech-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 28px;
+    font-size: 1.35rem;
+    color: #000;
+}
+
+.tech-item span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ── Desktop: hero fits exactly one screen so the tech strip is visible ── */
+@media screen and (min-width: 851px) {
     .header {
-        flex-direction: column;
-        min-height: 100svh;
-        padding: 64px 0 40px;
-        gap: 24px;
+        height: 100vh;
+        height: 100svh;
+        min-height: 540px;
+        padding-top: var(--nav-h);
+    }
+
+    .hd-inner {
+        padding: 20px 0;
+    }
+
+    .hd-name {
+        gap: clamp(8px, 1.6vh, 14px);
+    }
+
+    .hd-name h1 {
+        font-size: clamp(2.6rem, min(6vw, 9vh), 5rem);
+        padding: 4px 0;
+    }
+
+    .hd-actions .btn {
+        padding: 9px 20px;
+        font-size: 0.85rem;
+    }
+
+    .hd-img img {
+        width: clamp(200px, min(30vw, 50vh), 340px);
+    }
+}
+
+/* ── Tablet / Mobile ── */
+@media screen and (max-width: 850px) {
+    .hd-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        text-align: center;
     }
 
     .hd-name {
         align-items: center;
-        text-align: center;
-        padding: 10px 20px;
-        max-width: 100%;
     }
 
-    .hd-tagline {
-        text-align: center;
+    .hd-img {
+        order: -1;
     }
 
     .hd-img img {
         width: clamp(200px, 65vw, 320px);
     }
-
-    .move-icon {
-        font-size: clamp(1.2rem, 4vw, 1.8rem);
-    }
 }
 
 @media screen and (max-width: 480px) {
-    .hd-name {
-        gap: 10px;
-        padding: 10px 16px;
-        align-items: center;
+    .hd-tagline {
+        display: none;
     }
 
-    h1 {
-        font-size: clamp(2.8rem, 14vw, 4rem);
+    .header {
+        padding-top: calc(var(--nav-h) + 28px);
     }
 
-    .hd-name h3 {
+    .hd-name h1 {
+        font-size: clamp(2.3rem, 12vw, 3.4rem);
+    }
+
+    .hd-actions {
         justify-content: center;
-        width: 100%;
+        gap: 10px;
     }
 
-    .hd-name h3 a {
-        padding: 7px 14px;
-        font-size: 0.8rem;
+    .hd-actions .btn {
+        padding: 8px 16px;
+        font-size: 0.82rem;
     }
 }

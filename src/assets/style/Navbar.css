@@ -1,0 +1,133 @@
+.nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: var(--nav-h);
+    z-index: 150;
+    background-color: var(--navy);
+    border-bottom: var(--bw) solid #000;
+    transition: box-shadow 0.2s;
+}
+
+.nav-scrolled {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.nav-inner {
+    width: 90%;
+    max-width: var(--container);
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--yellow);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.nav-logo {
+    display: block;
+    width: 34px;
+    height: 34px;
+    transition: transform 0.2s;
+}
+
+.nav-brand:hover .nav-logo {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.nav-brand-text span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    position: relative;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background-color: var(--orange);
+    transition: width 0.2s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--yellow);
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 0;
+}
+
+@media screen and (max-width: 760px) {
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 5% 18px;
+        background-color: var(--navy);
+        border-bottom: var(--bw) solid #000;
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        transform: translateY(-8px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    }
+
+    .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-links a {
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 1rem;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+}

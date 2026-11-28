@@ -1,133 +1,199 @@
-.project-title {
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 60px 0 10px;
-}
-
-.project-title h2 {
-    padding: 8px 20px;
-    width: fit-content;
-    font-size: 1.1rem;
-    background-color: #FF7E00;
-    color: black;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    border-radius: 4px;
-    letter-spacing: 0.5px;
-}
-
 .project-list {
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
-    padding: 24px 0 40px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 26px;
 }
 
 .project-card {
-    background-color: #00224D;
-    border-radius: 20px;
-    border: 2px solid #edf112;
-    box-shadow: 0 0 14px rgb(142, 10, 230);
-    padding: 22px 18px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 12px;
-    cursor: pointer;
-    transition: transform 0.2s;
-    color: white;
-    min-height: 190px;
-    box-sizing: border-box;
+    gap: 20px;
+    padding: 26px 24px 22px;
+    background-color: var(--navy);
+    border: var(--bw) solid #000;
+    border-top: 8px solid var(--orange);
+    box-shadow: var(--hard);
+    color: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .project-card:hover {
-    transform: scale(0.97);
+    transform: translate(-3px, -3px);
+    box-shadow: var(--hard-lg);
 }
 
-.project-card h3 {
-    font-size: 1rem;
-    background-color: rgb(142, 10, 230);
-    padding: 6px 10px;
-    border-radius: 8px;
-    text-align: center;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
+.project-body h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--yellow);
+    margin-bottom: 10px;
 }
 
-.project-card h4 {
-    font-size: 0.88rem;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 400;
-    line-height: 1.55;
-    color: #ddd;
+.project-body p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #d6deea;
 }
 
-.project-card h5 {
-    font-size: 0.85rem;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
+.project-links {
+    display: flex;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 2px dashed rgba(255, 255, 255, 0.2);
 }
 
-.project-card a {
-    text-decoration: none;
-    color: #edf112;
-    border-bottom: 2px solid #FF7E00;
-    transition: color 0.2s;
+.project-links .btn {
+    flex: 1;
 }
 
-.project-card a:hover {
-    color: #FF7E00;
-}
-
-/* Loading state */
-.loading {
-    background-color: #00224D;
-    border-radius: 20px;
-    border: 2px solid #edf112;
-    box-shadow: 0 0 14px rgb(142, 10, 230);
-    padding: 30px 20px;
+/* Loading / error / empty */
+.project-state {
+    max-width: 460px;
+    padding: 28px 24px;
+    background-color: var(--navy);
+    border: var(--bw) solid #000;
+    box-shadow: var(--hard);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 16px;
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    min-width: 200px;
-}
-
-.loading h3 {
-    font-size: 1.1rem;
-}
-
-.loading h4 {
+    color: #d6deea;
     font-size: 0.9rem;
-    color: #ccc;
-    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.project-state a {
+    color: var(--yellow);
+}
+
+/* Loading: status line + skeleton cards */
+.project-loading-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--navy);
 }
 
 .load {
-    width: 48px;
-    height: 48px;
-    border: 4px solid transparent;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border: 3px solid rgba(0, 34, 77, 0.2);
+    border-top-color: var(--orange);
     border-radius: 50%;
-    border-right-color: #edf112;
-    border-left-color: rgb(110, 1, 110);
-    animation: load linear infinite 1s;
+    animation: load 0.8s linear infinite;
 }
 
 @keyframes load {
-    0%   { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    to { transform: rotate(360deg); }
 }
 
-/* ── Mobile ───────────────────────────────────── */
+.skeleton-card {
+    min-height: 200px;
+}
+
+.skeleton-card:hover {
+    transform: none;
+}
+
+.sk {
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0.07) 25%,
+        rgba(255, 255, 255, 0.16) 50%,
+        rgba(255, 255, 255, 0.07) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.sk-title {
+    width: 60%;
+    height: 20px;
+    margin-bottom: 16px;
+}
+
+.sk-line {
+    height: 12px;
+    margin-bottom: 10px;
+}
+
+.sk-short {
+    width: 70%;
+}
+
+.sk-btn {
+    flex: 1;
+    height: 36px;
+}
+
+@keyframes shimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
+
+.swipe-hint {
+    display: none;
+}
+
+/* ── Mobile: two rows that scroll sideways ── */
 @media screen and (max-width: 600px) {
+    .swipe-hint {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #000;
+    }
+
     .project-list {
-        grid-template-columns: 1fr;
-        width: 92%;
+        grid-template-columns: none;
+        grid-template-rows: repeat(2, auto);
+        grid-auto-flow: column;
+        grid-auto-columns: 82%;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        /* room so the hard shadows are not cut off */
+        padding: 2px 10px 18px 2px;
+        margin-right: calc(-5vw);
+        scrollbar-width: thin;
+        scrollbar-color: var(--orange) transparent;
+    }
+
+    .project-list::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .project-list::-webkit-scrollbar-thumb {
+        background-color: var(--orange);
+        border: 1px solid #000;
+    }
+
+    .project-card,
+    .project-state {
+        scroll-snap-align: start;
+    }
+
+    .project-card {
+        padding: 20px 18px 18px;
+        gap: 16px;
+    }
+
+    .project-card:hover {
+        transform: none;
+        box-shadow: var(--hard);
+    }
+
+    .project-body p {
+        font-size: 0.86rem;
+        line-height: 1.6;
     }
 }

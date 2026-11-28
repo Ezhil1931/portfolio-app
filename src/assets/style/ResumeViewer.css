@@ -1,0 +1,209 @@
+.rv-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 20, 45, 0.65);
+    animation: fadeIn 0.15s ease-out;
+}
+
+.rv-modal {
+    width: 100%;
+    max-width: 900px;
+    height: min(92vh, 1100px);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--navy);
+    border: var(--bw) solid #000;
+    box-shadow: var(--hard-lg);
+    font-family: var(--font);
+    animation: popIn 0.18s ease-out;
+}
+
+/* ── Toolbar ── */
+.rv-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    background-color: var(--orange);
+    border-bottom: var(--bw) solid #000;
+}
+
+.rv-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #000;
+}
+
+.rv-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rv-pages {
+    margin-left: auto;
+}
+
+.rv-count {
+    min-width: 52px;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.rv-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 6px;
+}
+
+.rv-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    color: #000;
+    background-color: #fff;
+    border: 2px solid #000;
+    box-shadow: 2px 2px 0 #000;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, background-color 0.12s;
+}
+
+.rv-icon:hover:not(:disabled) {
+    background-color: var(--yellow);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #000;
+}
+
+.rv-icon:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 #000;
+}
+
+.rv-icon:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.rv-close {
+    background-color: #000;
+    color: var(--orange);
+}
+
+.rv-close:hover:not(:disabled) {
+    background-color: #000;
+    color: var(--yellow);
+}
+
+/* ── Page area ── */
+.rv-body {
+    flex: 1;
+    overflow: auto;
+    padding: 20px 16px 28px;
+    background-color: #0a2f5e;
+}
+
+.rv-page {
+    width: fit-content;
+    margin: 0 auto;
+    border: var(--bw) solid #000;
+    box-shadow: var(--hard);
+    background-color: #fff;
+}
+
+.rv-page canvas {
+    display: block;
+}
+
+.rv-msg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 40px 0;
+    color: #fff;
+    font-size: 0.92rem;
+}
+
+.rv-msg a {
+    color: var(--yellow);
+}
+
+.rv-msg .load {
+    border-color: rgba(255, 255, 255, 0.25);
+    border-top-color: var(--orange);
+}
+
+/* ── Mobile ── */
+@media screen and (max-width: 640px) {
+    .rv-backdrop {
+        padding: 0;
+    }
+
+    .rv-modal {
+        height: 100%;
+        max-width: none;
+        border: none;
+        box-shadow: none;
+    }
+
+    /* Two clean rows: [title | download, close] / [pages | zoom] */
+    .rv-toolbar {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            'title actions'
+            'pages zoom';
+        align-items: center;
+        gap: 0;
+        padding: 8px 10px 0;
+    }
+
+    .rv-title   { grid-area: title; }
+    .rv-actions { grid-area: actions; margin-left: 0; justify-self: end; }
+    .rv-pages   { grid-area: pages; margin-left: 0; }
+    .rv-zoom    { grid-area: zoom; justify-content: flex-end; }
+
+    .rv-pages,
+    .rv-zoom {
+        margin-top: 8px;
+        padding: 8px 0;
+        border-top: 2px solid #000;
+    }
+
+    .rv-count {
+        min-width: 44px;
+    }
+
+    .rv-title {
+        font-size: 0.95rem;
+    }
+
+    .rv-dl-text {
+        display: none;
+    }
+
+    .rv-actions .btn {
+        padding: 7px 10px;
+    }
+
+    .rv-body {
+        padding: 12px 8px 20px;
+    }
+
+    .rv-page {
+        box-shadow: 4px 4px 0 #000;
+    }
+}

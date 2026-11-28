@@ -1,114 +1,350 @@
 .contact {
-    margin-top: 60px;
+    margin-top: 80px;
     width: 100%;
-    background-color: #00224D;
-    padding: 60px 20px 40px;
-    box-sizing: border-box;
-    --mask:
-        radial-gradient(51.61px at 50% 72px, #000 99%, #0000 101%) calc(50% - 60px) 0/120px 100%,
-        radial-gradient(51.61px at 50% -42px, #0000 99%, #000 101%) 50% 30px/120px 100% repeat-x;
-    -webkit-mask: var(--mask);
-    mask: var(--mask);
+    background-color: var(--navy);
+    padding: 72px 0 32px;
+    border-top: var(--bw) solid #000;
+    scroll-margin-top: var(--nav-h);
 }
 
 .contact-inner {
-    max-width: 800px;
+    width: 90%;
+    max-width: var(--container);
     margin: 0 auto;
 }
 
-.contact-title {
-    padding: 10px 0 20px;
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: start;
+    gap: 56px;
 }
 
-.contact-title h2 {
-    padding: 8px 20px;
-    width: fit-content;
-    font-size: 1.1rem;
-    background-color: #FF7E00;
-    color: black;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    border-radius: 4px;
-    letter-spacing: 0.5px;
+/* On navy, hard shadows use cyan so they stay visible */
+.contact .title-box {
+    box-shadow: 4px 4px 0 var(--cyan);
+}
+
+/* ── Left column ── */
+.contact-heading {
+    margin-top: 28px;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--yellow);
+}
+
+.contact-sub {
+    margin-top: 12px;
+    max-width: 440px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .con-list {
-    width: 100%;
+    margin-top: 28px;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    padding: 0;
+    flex-direction: column;
+    gap: 14px;
     list-style: none;
 }
 
-.con-list li {
-    list-style: none;
-}
-
-.con-list li a {
-    text-decoration: none;
-    color: black;
-    font-size: 0.88rem;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    padding: 9px 18px;
-    background-color: #FF7E00;
+.con-item {
     display: flex;
     align-items: center;
-    gap: 8px;
-    border-radius: 8px 0 8px 0;
-    transition: transform 0.2s, background-color 0.2s;
-    white-space: nowrap;
-    min-width: 130px;
-    justify-content: center;
+    gap: 14px;
+    padding: 10px 14px 10px 10px;
+    color: #fff;
+    text-decoration: none;
+    background-color: var(--navy-2);
+    border: 2px solid #000;
+    box-shadow: 4px 4px 0 var(--cyan);
+    transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.con-list li a:hover {
-    background-color: #e06a00;
-    transform: scale(1.05);
+.con-item:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--cyan);
 }
 
-#con-icon,
-#con-icon1 {
-    transition: 0.2s;
-    font-size: 1em;
+.con-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    color: #000;
+    background-color: var(--orange);
+    border: 2px solid #000;
 }
 
-.con-list li:hover #con-icon {
-    animation: shake linear infinite 0.3s;
+.con-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 }
 
-.con-list li:hover #con-icon1 {
-    transform: scale(1.25);
+.con-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--yellow);
 }
 
-@keyframes shake {
-    0%   { transform: rotate(20deg); }
-    50%  { transform: rotate(-20deg); }
-    100% { transform: rotate(20deg); }
+.con-value {
+    font-size: 0.92rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
-.contact-footer {
+/* ── Right column: form card ── */
+.contact-card {
+    background-color: #fff;
+    border: var(--bw) solid #000;
+    box-shadow: 8px 8px 0 var(--cyan);
+}
+
+.contact-card-head {
+    padding: 14px 20px;
+    background-color: var(--orange);
+    border-bottom: var(--bw) solid #000;
+}
+
+.contact-card-head h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #000;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px 22px 26px;
+}
+
+.cf-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.cf-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cf-field > span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #000;
+}
+
+.cf-field input,
+.cf-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    color: #000;
+    background-color: #fff;
+    border: 2px solid #000;
+    outline: none;
+    resize: vertical;
+    transition: box-shadow 0.15s, background-color 0.15s;
+}
+
+.cf-field input::placeholder,
+.cf-field textarea::placeholder {
+    color: #8a8a8a;
+}
+
+.cf-field input:focus,
+.cf-field textarea:focus {
+    background-color: #fffde0;
+    box-shadow: 4px 4px 0 var(--orange);
+}
+
+.cf-count {
+    align-self: flex-end;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #555;
+}
+
+/* Spam trap – off-screen for people, still in the form for bots */
+.cf-trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.cf-error {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #8a0009;
+    background-color: #ffe3e5;
+    border: 2px solid #FE0211;
+}
+
+.cf-submit {
+    align-self: flex-start;
+}
+
+/* Success state */
+.contact-sent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 44px 24px;
     text-align: center;
-    margin-top: 30px;
-    color: rgba(255, 255, 255, 0.35);
-    font-size: 0.78rem;
-    font-family: 'Poppins', sans-serif;
+    color: #000;
 }
 
-/* ── Mobile ───────────────────────────────────── */
-@media screen and (max-width: 500px) {
-    .con-list {
+.contact-sent-icon {
+    font-size: 2.6rem;
+    color: #000;
+    background-color: var(--yellow);
+    border: var(--bw) solid #000;
+    padding: 8px;
+    box-sizing: content-box;
+}
+
+.contact-sent h4 {
+    margin-top: 6px;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.contact-sent p {
+    max-width: 340px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+/* ── Footer line ── */
+.contact-footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.8rem;
+}
+
+/* ── PC: whole contact section fits one screen ── */
+@media screen and (min-width: 901px) {
+    .contact {
+        min-height: calc(100svh - var(--nav-h));
+        display: flex;
         flex-direction: column;
-        align-items: stretch;
+        justify-content: center;
+        padding: 40px 0 20px;
+    }
+
+    .contact-inner {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .contact-grid {
+        gap: 48px;
+        align-items: center;
+        margin: auto 0;
+    }
+
+    .contact-heading {
+        margin-top: 20px;
+        font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    }
+
+    .contact-sub {
+        margin-top: 8px;
+        font-size: 0.92rem;
+        line-height: 1.6;
+    }
+
+    .con-list {
+        margin-top: 20px;
         gap: 10px;
     }
 
-    .con-list li a {
-        font-size: 0.95rem;
-        padding: 12px 20px;
-        min-width: unset;
-        border-radius: 10px 0 10px 0;
+    .con-item {
+        padding: 7px 12px 7px 7px;
+    }
+
+    .con-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+    }
+
+    .contact-card-head {
+        padding: 11px 18px;
+    }
+
+    .contact-form {
+        gap: 14px;
+        padding: 18px 20px 20px;
+    }
+
+    .cf-field input,
+    .cf-field textarea {
+        padding: 10px 12px;
+    }
+
+    .cf-field textarea {
+        height: 120px;
+    }
+
+    .contact-footer {
+        margin-top: 32px;
+        padding-top: 14px;
+    }
+}
+
+/* ── Tablet / Mobile ── */
+@media screen and (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media screen and (max-width: 520px) {
+    .contact {
+        padding-top: 56px;
+    }
+
+    .cf-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form {
+        padding: 20px 16px 22px;
+    }
+
+    .contact-card {
+        box-shadow: 5px 5px 0 var(--cyan);
+    }
+
+    .cf-submit {
+        align-self: stretch;
     }
 }

@@ -1,104 +1,70 @@
-.education {
-    width: 100%;
-    padding: 60px 0 40px;
-    box-sizing: border-box;
-}
-
-.edu-title {
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto 24px;
-}
-
-.edu-title h2 {
-    padding: 8px 20px;
-    width: fit-content;
-    font-size: 1.1rem;
-    background-color: #FF7E00;
-    color: black;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    border-radius: 4px;
-    letter-spacing: 0.5px;
-}
-
 .edu-timeline {
-    width: 90%;
-    max-width: 680px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border-left: 3px solid #FF7E00;
-    padding-left: 0;
+    list-style: none;
+    max-width: 760px;
+    border-left: var(--bw) solid #000;
+    margin-left: 8px;
 }
 
 .edu-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    padding: 0 0 32px 28px;
     position: relative;
+    padding: 0 0 24px 30px;
+}
+
+.edu-card:last-child {
+    padding-bottom: 0;
 }
 
 .edu-dot {
     position: absolute;
-    left: -10px;
-    top: 6px;
+    left: -11px;
+    top: 22px;
     width: 18px;
     height: 18px;
-    border-radius: 50%;
-    background-color: #FF7E00;
-    border: 3px solid #00224D;
-    box-shadow: 0 0 0 3px #FF7E00;
-    flex-shrink: 0;
+    background-color: var(--orange);
+    border: var(--bw) solid #000;
 }
 
 .edu-info {
-    background-color: #00224D;
-    border-radius: 12px;
-    padding: 18px 22px;
-    flex: 1;
-    border: 1px solid rgba(237, 241, 18, 0.25);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    background-color: var(--navy);
+    border: var(--bw) solid #000;
+    box-shadow: var(--hard);
 }
 
 .edu-institution {
-    font-size: 1rem;
-    font-family: 'Poppins', sans-serif;
+    font-size: 1.02rem;
     font-weight: 600;
-    color: #edf112;
-    margin: 0 0 5px;
+    color: var(--yellow);
+    margin-bottom: 4px;
 }
 
 .edu-degree {
     font-size: 0.88rem;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 400;
-    color: #ddd;
-    margin: 0 0 6px;
+    color: #d6deea;
 }
 
-.edu-meta {
-    font-size: 0.8rem;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    color: #FF7E00;
-    margin: 0;
-    letter-spacing: 0.3px;
+.edu-year {
+    flex-shrink: 0;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #000;
+    background-color: var(--yellow);
+    border: 2px solid #000;
 }
 
-/* ── Mobile ───────────────────────────────────── */
-@media screen and (max-width: 480px) {
-    .edu-timeline {
-        width: 92%;
-    }
-
+@media screen and (max-width: 520px) {
     .edu-card {
         padding-left: 22px;
     }
 
     .edu-info {
-        padding: 14px 16px;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 18px;
     }
 }

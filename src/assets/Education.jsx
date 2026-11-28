@@ -1,47 +1,46 @@
-import React from 'react'
 import './style/Education.css'
+import SectionTitle from './SectionTitle'
 
 const educationData = [
   {
     institution: "Adhi College of Engineering & Technology",
-    degree: "B.E. — Electronics & Communication Engineering",
+    degree: "B.E. in Electronics and Communication Engineering",
     year: "July 2024",
-    location: "India",
   },
   {
-    institution: "Govt. Hr. Sec. School",
-    degree: "12th Grade — State Board",
+    institution: "Government Higher Secondary School",
+    degree: "Higher Secondary (HSC), State Board",
     year: "July 2020",
-    location: "India",
   },
   {
-    institution: "P.T.V.S Hr. Sec. School",
-    degree: "10th Grade — State Board",
+    institution: "P.T.V.S Higher Secondary School",
+    degree: "Secondary School (SSLC), State Board",
     year: "July 2018",
-    location: "India",
   },
 ]
 
 function Education() {
   return (
-    <div className='education'>
-      <div className='edu-title'>
-        <h2>Education</h2>
-      </div>
+    <section className='section' id='education'>
+      <div className='container'>
+        <SectionTitle num='04' title='Education' sub='My academic background.' />
 
-      <div className='edu-timeline'>
-        {educationData.map((item, index) => (
-          <div className='edu-card' key={index}>
-            <div className='edu-dot'></div>
-            <div className='edu-info'>
-              <h3 className='edu-institution'>{item.institution}</h3>
-              <p className='edu-degree'>{item.degree}</p>
-              <p className='edu-meta'>{item.year} &nbsp;·&nbsp; {item.location}</p>
-            </div>
-          </div>
-        ))}
+        <ol className='edu-timeline'>
+          {educationData.map((item) => (
+            <li className='edu-card' key={item.institution}>
+              <span className='edu-dot' aria-hidden='true'></span>
+              <div className='edu-info'>
+                <div>
+                  <h3 className='edu-institution'>{item.institution}</h3>
+                  <p className='edu-degree'>{item.degree}</p>
+                </div>
+                <span className='edu-year'>{item.year}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
+    </section>
   )
 }
 

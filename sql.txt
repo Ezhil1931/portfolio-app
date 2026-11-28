@@ -1,0 +1,285 @@
+-- =====================================================================
+--  Portfolio – Supabase setup
+--  Run this once in: Supabase Dashboard → SQL Editor → New query → Run
+--
+--  What it does:
+--    1. Creates the "projects" table
+--    2. Enables Row Level Security (RLS)
+--    3. Lets anyone READ projects (for the public website)
+--    4. Lets ONLY the owner account ADD / EDIT / DELETE projects
+--    5. Adds the existing projects
+--
+--  Before running: replace the owner email below (step 4) with the
+--  email address of the Supabase Auth user you will log in with.
+-- =====================================================================
+
+
+-- 1. Projects table ----------------------------------------------------
+create table public.projects (
+  id          bigint generated always as identity primary key,
+  title       text        not null,
+  description text        not null,
+  github_url  text        not null,
+  live_url    text        not null,
+  created_at  timestamptz not null default now()
+);
+
+
+-- 2. Enable Row Level Security ----------------------------------------
+alter table public.projects enable row level security;
+
+
+-- 3. Public read access (website visitors) ----------------------------
+create policy "Public can read projects"
+on public.projects
+for select
+to anon, authenticated
+using (true);
+
+
+-- 4. Owner-only write access ------------------------------------------
+--    Replace the email in all three policies with your login email.
+
+create policy "Owner can insert projects"
+on public.projects
+for insert
+to authenticated
+with check ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+create policy "Owner can update projects"
+on public.projects
+for update
+to authenticated
+using      ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com')
+with check ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+create policy "Owner can delete projects"
+on public.projects
+for delete
+to authenticated
+using ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+
+-- 5. Existing projects ------------------------------------------------
+insert into public.projects (title, description, github_url, live_url) values
+(
+  'GrowUp Job Portal',
+  'A responsive job portal where users can browse and explore job listings, built with React.js and Tailwind CSS.',
+  'https://github.com/Ezhil1931/Jop-Website-GrowUp-',
+  'https://ezhil-growup.netlify.app/'
+),
+(
+  'Weather App',
+  'A real-time weather application that shows current conditions for any city using a public weather API, built with React.js.',
+  'https://github.com/Ezhil1931/React-Weather-webapp',
+  'https://ezhil-weatherapp.netlify.app/'
+),
+(
+  'Admin Dashboard',
+  'An analytics dashboard with interactive charts and data visualisation, built with React.js and Recharts.',
+  'https://github.com/Ezhil1931/Admin-dashboard',
+  'https://ezhil-admin-dashboard.netlify.app/'
+),
+(
+  'Digital Marketing Agency Website',
+  'A modern, responsive business website for a digital marketing agency, built with React.js.',
+  'https://github.com/Ezhil1931/Digital-marketing-website',
+  'https://phoenixinfo.netlify.app/'
+),
+(
+  'Simple Calculator',
+  'A clean, easy-to-use calculator for everyday arithmetic, built with HTML, CSS and JavaScript.',
+  'https://github.com/Ezhil1931/Calculator',
+  'https://ezhil-calculator.netlify.app/'
+);
+
+
+-- 6. Check the result (optional) --------------------------------------
+-- select * from public.projects order by id;
+
+
+
+-- =====================================================================
+--  PART 2 – Resume link + Contact messages
+--  Part 1 (above) is already done. Run ONLY this part:
+--  copy from here to the end → SQL Editor → New query → Run
+--
+--  Uses the same owner email as Part 1 – change it below if needed.
+-- =====================================================================
+
+
+-- 7. Resume link table ------------------------------------------------
+--    Holds ONE row: the link to your resume PDF.
+--    The website reads it; only you can change it.
+
+create table public.resume (
+  id         int         primary key default 1 check (id = 1),  -- only one row allowed
+  url        text        not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.resume enable row level security;
+
+create policy "Public can read resume"
+on public.resume
+for select
+to anon, authenticated
+using (true);
+
+create policy "Owner can update resume"
+on public.resume
+for update
+to authenticated
+using      ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com')
+with check ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+-- Starts with the resume that is already in the website (public/resume.pdf).
+insert into public.resume (url) values ('/resume.pdf');
+
+
+-- 8. Resume file storage bucket ---------------------------------------
+--    A public bucket to upload new resume PDFs to
+--    (Dashboard → Storage → resume → Upload file).
+
+insert into storage.buckets (id, name, public)
+values ('resume', 'resume', true)
+on conflict (id) do nothing;
+
+
+-- 9. Contact messages table -------------------------------------------
+--    Visitors can SEND messages, but nobody except you can READ them.
+
+create table public.messages (
+  id         bigint      generated always as identity primary key,
+  name       text        not null check (char_length(name)    between 1 and 100),
+  email      text        not null check (char_length(email)   between 3 and 200
+                                         and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
+  message    text        not null check (char_length(message) between 1 and 2000),
+  created_at timestamptz not null default now()
+);
+
+alter table public.messages enable row level security;
+
+-- Anyone can send a message (insert only – no reading, editing or deleting)
+create policy "Anyone can send a message"
+on public.messages
+for insert
+to anon, authenticated
+with check (true);
+
+-- Only you can read and delete messages
+create policy "Owner can read messages"
+on public.messages
+for select
+to authenticated
+using ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+create policy "Owner can delete messages"
+on public.messages
+for delete
+to authenticated
+using ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+
+-- 10. Check the result (optional) -------------------------------------
+-- select * from public.resume;
+-- select * from public.messages order by created_at desc;
+
+
+-- ---------------------------------------------------------------------
+--  LATER: updating your resume
+--  1. Dashboard → Storage → resume → Upload your new PDF (e.g. resume.pdf)
+--  2. Click the file → "Get URL" → copy the public URL
+--  3. Run this with that URL:
+--
+--  update public.resume
+--  set url = 'https://imzqazkjfbexwtygnqtv.supabase.co/storage/v1/object/public/resume/resume.pdf',
+--      updated_at = now()
+--  where id = 1;
+-- ---------------------------------------------------------------------
+
+
+
+-- =====================================================================
+--  PART 3 – Soft delete (is_active) + resume uploads from the admin app
+--  Run in: Supabase Dashboard → SQL Editor → New query → Run
+--
+--  Safe to run more than once: columns are only added if missing and
+--  every policy is dropped (if it exists) before it is created again.
+--
+--  • Every table gets an "is_active" column (true = visible).
+--  • "Removing" something sets is_active = false instead of deleting.
+--  • The public website only sees active rows.
+--  • Only the owner account can upload resume PDFs to Storage.
+-- =====================================================================
+
+
+-- 1. Add is_active (+ updated_at) to every table -----------------------
+alter table public.projects add column if not exists is_active  boolean     not null default true;
+alter table public.projects add column if not exists updated_at timestamptz not null default now();
+alter table public.messages add column if not exists is_active  boolean     not null default true;
+alter table public.resume   add column if not exists is_active  boolean     not null default true;
+
+
+-- 2. Projects: public sees active only, owner sees everything ----------
+drop policy if exists "Public can read projects"        on public.projects;
+drop policy if exists "Public can read active projects" on public.projects;
+drop policy if exists "Owner can read all projects"     on public.projects;
+drop policy if exists "Owner can delete projects"       on public.projects;  -- soft delete only
+
+create policy "Public can read active projects"
+on public.projects
+for select
+to anon, authenticated
+using (is_active);
+
+create policy "Owner can read all projects"
+on public.projects
+for select
+to authenticated
+using ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+
+-- 3. Messages: owner can archive (soft delete) ------------------------
+drop policy if exists "Owner can update messages" on public.messages;
+drop policy if exists "Owner can delete messages" on public.messages;  -- soft delete only
+
+create policy "Owner can update messages"
+on public.messages
+for update
+to authenticated
+using      ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com')
+with check ((auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+
+-- 4. Resume: public sees it only while active -------------------------
+drop policy if exists "Public can read resume"        on public.resume;
+drop policy if exists "Public can read active resume" on public.resume;
+
+create policy "Public can read active resume"
+on public.resume
+for select
+to anon, authenticated
+using (is_active or (auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+
+-- 5. Resume file uploads (Storage bucket "resume") ---------------------
+drop policy if exists "Owner can upload resume files" on storage.objects;
+drop policy if exists "Owner can update resume files" on storage.objects;
+
+create policy "Owner can upload resume files"
+on storage.objects
+for insert
+to authenticated
+with check (bucket_id = 'resume' and (auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+create policy "Owner can update resume files"
+on storage.objects
+for update
+to authenticated
+using (bucket_id = 'resume' and (auth.jwt() ->> 'email') = 'ezhilarasan19302@gmail.com');
+
+
+-- 6. Check the result (optional) --------------------------------------
+-- select id, title, is_active from public.projects order by id;
+-- select id, url, is_active from public.resume;

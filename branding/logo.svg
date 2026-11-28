@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Portfolio "E" logo – brutalist tile, site palette -->
+  <rect width="1024" height="1024" fill="#1ecbe1"/>
+
+  <!-- hard black shadow -->
+  <rect x="236" y="236" width="600" height="600" fill="#000"/>
+  <!-- navy tile with thick black border -->
+  <rect x="206" y="206" width="580" height="580" fill="#00224D" stroke="#000" stroke-width="36"/>
+
+  <!-- the "E" built from solid blocks (yellow, like the "Ezhil" wordmark) -->
+  <g fill="#edf112">
+    <rect x="294" y="336" width="108" height="320"/>  <!-- spine -->
+    <rect x="294" y="336" width="290" height="88"/>   <!-- top arm -->
+    <rect x="294" y="452" width="240" height="88"/>   <!-- middle arm -->
+    <rect x="294" y="568" width="290" height="88"/>   <!-- bottom arm -->
+  </g>
+
+  <!-- orange square "dot", like the dot in "Ezhil." -->
+  <rect x="610" y="568" width="88" height="88" fill="#FF7E00" stroke="#000" stroke-width="10"/>
+</svg>

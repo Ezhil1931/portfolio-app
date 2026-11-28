@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Chakra+Petch:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 * {
   margin: 0;
@@ -9,4 +9,153 @@
 .App {
   overflow-x: hidden;
   width: 100%;
+}
+
+/* ── Shared section layout ───────────────────────────────── */
+.section {
+  width: 100%;
+  padding: 88px 0 24px;
+  scroll-margin-top: var(--nav-h);
+}
+
+.container {
+  width: 90%;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+/* ── Brutalist section title: [01][ TITLE ] ── */
+.section-head {
+  margin-bottom: 40px;
+}
+
+.title-box {
+  display: inline-flex;
+  align-items: stretch;
+  border: var(--bw) solid #000;
+  box-shadow: 4px 4px 0 #000;
+  background-color: var(--orange);
+}
+
+.title-num {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background-color: #000;
+  color: var(--yellow);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.title-text {
+  padding: 5px 14px 6px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.section-sub {
+  margin-top: 14px;
+  max-width: 560px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #000;
+}
+
+/* ── Brutalist card base ── */
+.card {
+  background-color: var(--navy);
+  border: var(--bw) solid #000;
+  box-shadow: var(--hard);
+}
+
+/* ── Shared block button (hero style, used site-wide) ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+}
+
+.btn svg {
+  font-size: 1.05em;
+  flex-shrink: 0;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #000;
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.84rem;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.btn-sm:hover:not(:disabled) {
+  box-shadow: 5px 5px 0 #000;
+}
+
+.btn-primary {
+  background-color: var(--orange);
+  color: #000;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--yellow);
+}
+
+.btn-outline {
+  background-color: var(--navy);
+  color: #fff;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--navy-2);
+}
+
+.btn-light {
+  background-color: #fff;
+  color: #000;
+}
+
+.btn-light:hover:not(:disabled) {
+  background-color: var(--yellow);
+}
+
+@media screen and (max-width: 600px) {
+  .section {
+    padding: 64px 0 16px;
+  }
+
+  .section-head {
+    margin-bottom: 26px;
+  }
 }
